@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NannyJoy - Cuidado Seguro y Confiable 24/7</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #a798d6 0%, #8b7bc7 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 30px rgba(167, 152, 214, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(167, 152, 214, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .brand-container:hover {
+            transform: translateY(-2px);
+        }
+
+        .logonuevo {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .logonuevo:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.5);
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 15px rgba(255, 255, 255, 0.4);
+            letter-spacing: -1px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Mobile menu toggle */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            gap: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #a798d6 0%, #c8bce8 50%, #ffffff 100%);
+            padding: 140px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.05) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-50px) translateY(-50px); }
+            100% { transform: translateX(-50px) translateY(-100px); }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            text-shadow: 2px 2px 20px rgba(167, 152, 214, 0.5);
+            animation: slideDown 1s ease-out;
+            font-weight: 800;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            color: #444;
+            animation: fadeIn 1s ease-out 0.5s both;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 3rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #a798d6, #9687d0);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(167, 152, 214, 0.4);
+            animation: pulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(167, 152, 214, 0.6);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f7fc 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: #a798d6;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 5rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(167, 152, 214, 0.15);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(167, 152, 214, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 80px rgba(167, 152, 214, 0.25);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: #a798d6;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f7fc 0%, #e8e3f5 50%, #ffffff 100%);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(167, 152, 214, 0.12);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(167, 152, 214, 0.2);
+        }
+
+        .nanny-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .nanny-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            box-shadow: 0 5px 20px rgba(167, 152, 214, 0.3);
+        }
+
+        .nanny-details h4 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .review-text {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .family-name {
+            color: #a798d6;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Monitoring Section */
+        .monitoring {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #a798d6 0%, #8b7bc7 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .monitoring::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 25s infinite linear;
+        }
+
+        .monitoring-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .monitoring-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .monitoring-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .monitoring-text ul {
+            text-align: left;
+            margin-top: 2rem;
+            line-height: 2.2;
+        }
+
+        .monitoring-text li {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .monitoring-text li:hover {
+            transform: translateX(10px);
+            color: #c8bce8;
+        }
+
+        .monitoring-visual {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .camera-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.5; }
+        }
+
+        /* Location Section */
+        .location {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f7fc 100%);
+            text-align: center;
+        }
+
+        .location-info {
+            background: white;
+            padding: 4rem;
+            border-radius: 25px;
+            margin-top: 3rem;
+            box-shadow: 0 20px 60px rgba(167, 152, 214, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .location-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            color: #a798d6;
+            margin-bottom: 2rem;
+        }
+
+        .training-programs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .training-programs div {
+            background: linear-gradient(45deg, #f8f7fc, #e8e3f5);
+            padding: 1rem;
+            border-radius: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .training-programs div:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #333 0%, #2a2a2a 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #a798d6;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .contact-info {
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 3rem;
+            box-shadow: 0 15px 40px rgba(167, 152, 214, 0.3);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 2rem;
+            font-size: 1.6rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(167, 152, 214, 0.95);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 2rem 0;
+                box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+                border-radius: 0 0 20px 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .logonuevo {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .monitoring-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .features-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .feature-card,
+            .review-card {
+                padding: 2rem;
+            }
+        }
+
+        .highlight {
+            color: #a798d6;
+            font-weight: bold;
+        }
+
+        .badge {
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+            display: inline-block;
+            box-shadow: 0 2px 10px rgba(167, 152, 214, 0.3);
+        }
+
+        /* Loading Animation */
+        .loading {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .loading.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #a798d6, #c8bce8);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(167, 152, 214, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(167, 152, 214, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <div class="brand-container" onclick="scrollToTop()">
+                <img class="logonuevo" src="./logonuevo.jpg" alt="NannyJoy Logo">
+                <div class="logo">NannyJoy</div>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio" class="active">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#reseñas">Reseñas</a></li>
+                <li><a href="#monitoreo">Monitoreo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+            <div class="mobile-menu-toggle" id="mobileToggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Cuidado Seguro y Confiable <span class="highlight">24/7</span></h1>
+                <p>Niñeras capacitadas y preparadas para el correcto cuidado de tus hijos. Tu tranquilidad es nuestra prioridad absoluta.</p>
+                <button class="cta-button" onclick="scrollToContact()">¡Contáctanos Ahora!</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="features-grid">
+                <div class="feature-card loading">
+                    <div class="feature-icon">👶</div>
+                    <h3>Cuidado Profesional</h3>
+                    <p>Niñeras altamente capacitadas y certificadas en primeros auxilios y desarrollo infantil, con años de experiencia comprobada.</p>
+                </div>
+                <div class="feature-card loading">
+                    <div class="feature-icon">🕒</div>
+                    <h3>Disponibilidad 24/7</h3>
+                    <p>Servicio continuo las 24 horas del día, los 7 días de la semana para cuando más lo necesites. Siempre estamos aquí para ti.</p>
+                </div>
+                <div class="feature-card loading">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Máxima Seguridad</h3>
+                    <p>Personal verificado con antecedentes limpios, referencias comprobables y evaluaciones psicológicas rigurosas.</p>
+                </div>
+                <div class="feature-card loading">
+                    <div class="feature-icon">📱</div>
+                    <h3>Monitoreo en Tiempo Real</h3>
+                    <p>Sistema de seguimiento y comunicación constante con los padres de familia a través de nuestra app móvil.</p>
+                </div>
+                <div class="feature-card loading">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Capacitación Continua</h3>
+                    <p>Centro de capacitación ubicado en Urdesa para mantener actualizadas a nuestras niñeras con las mejores prácticas.</p>
+                </div>
+                <div class="feature-card loading">
+                    <div class="feature-icon">❤️</div>
+                    <h3>Cuidado con Amor</h3>
+                    <p>Más que un servicio, brindamos cariño, atención personalizada y un ambiente familiar para cada niño.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews" id="reseñas">
+        <div class="container">
+            <h2 class="section-title">Reseñas de Nuestras Niñeras</h2>
+            <div class="reviews-grid">
+                <div class="review-card loading">
+                    <div class="nanny-info">
+                        <div class="nanny-avatar">MA</div>
+                        <div class="nanny-details">
+                            <h4>María Alejandra <span class="badge">Certificada</span></h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"María es increíble con nuestra hija de 3 años. Siempre puntual, cariñosa y muy profesional. Nos envía fotos y actualizaciones durante el día, lo que nos da mucha tranquilidad."</p>
+                    <p class="family-name">- Familia Rodríguez</p>
+                </div>
+
+                <div class="review-card loading">
+                    <div class="nanny-info">
+                        <div class="nanny-avatar">CL</div>
+                        <div class="nanny-details">
+                            <h4>Carmen López <span class="badge">5 años exp.</span></h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Excelente cuidado nocturno. Carmen es muy responsable y mi bebé siempre está tranquilo con ella. Su experiencia se nota en cada detalle. La recomiendo 100%."</p>
+                    <p class="family-name">- Familia Mendoza</p>
+                </div>
+
+                <div class="review-card loading">
+                    <div class="nanny-info">
+                        <div class="nanny-avatar">LG</div>
+                        <div class="nanny-details">
+                            <h4>Lucía García <span class="badge">Especialista</span></h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Lucía tiene mucha paciencia con mis gemelos. Muy organizada y siempre tiene actividades educativas preparadas. Es parte de nuestra familia ahora."</p>
+                    <p class="family-name">- Familia Vásquez</p>
+                </div>
+
+                <div class="review-card loading">
+                    <div class="nanny-info">
+                        <div class="nanny-avatar">AN</div>
+                        <div class="nanny-details">
+                            <h4>Ana Navarro <span class="badge">Primeros Auxilios</span></h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Ana cuidó a mi hijo durante su recuperación. Su conocimiento en primeros auxilios nos dio mucha tranquilidad. Muy profesional y dedicada."</p>
+                    <p class="family-name">- Familia Torres</p>
+                </div>
+
+                <div class="review-card loading">
+                    <div class="nanny-info">
+                        <div class="nanny-avatar">SF</div>
+                        <div class="nanny-details">
+                            <h4>Sofía Fernández <span class="badge">Bilingüe</span></h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Sofía es bilingüe y ayuda a mi hija con sus tareas en inglés. Muy educada y siempre dispuesta a ayudar en lo que necesitemos."</p>
+                    <p class="family-name">- Familia Herrera</p>
+                </div>
+
+                <div class="review-card loading">
+                    <div class="nanny-info">
+                        <div class="nanny-avatar">ER</div>
+                        <div class="nanny-details">
+                            <h4>Elena Ramírez <span class="badge">10 años exp.</span></h4>
+                            <div class="stars">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Elena tiene una experiencia increíble. Mis tres hijos la adoran y siempre está lista para cualquier emergencia. La mejor decisión que hemos tomado."</p>
+                    <p class="family-name">- Familia Castillo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="monitoring" id="monitoreo">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Monitoreo en Tiempo Real</h2>
+            <div class="monitoring-content">
+                <div class="monitoring-text">
+                    <h3>Tranquilidad para los Padres</h3>
+                    <p>Nuestras guarderías cuentan con sistemas de monitoreo 24/7 que permiten a los padres de familia estar conectados en todo momento con el cuidado de sus hijos.</p>
+                    <ul>
+                        <li>📹 Cámaras de alta definición</li>
+                        <li>📱 Acceso desde tu smartphone</li>
+                        <li>🔔 Notificaciones instantáneas</li>
+                        <li>📊 Reportes diarios de actividades</li>
+                        <li>🆘 Alertas de emergencia</li>
+                    </ul>
+                </div>
+                <div class="monitoring-visual">
+                    <div class="camera-icon">📹</div>
+                    <h4>Sistema de Vigilancia Avanzado</h4>
+                    <p>Tecnología de última generación para tu máxima tranquilidad</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location">
+        <div class="container">
+            <h2 class="section-title">Centro de Capacitación</h2>
+            <div class="location-info">
+                <h3>📍 Ubicado en Urdesa</h3>
+                <p>Nuestro centro de capacitación se encuentra estratégicamente ubicado en Urdesa, donde formamos continuamente a nuestras niñeras con los más altos estándares de calidad y profesionalismo.</p>
+                <div style="margin-top: 3rem;">
+                    <h4 style="font-size: 1.5rem; color: #a798d6; margin-bottom: 2rem;">Programas de Capacitación:</h4>
+                    <div class="training-programs">
+                        <div>🚑 Primeros Auxilios</div>
+                        <div>👶 Desarrollo Infantil</div>
+                        <div>🎨 Actividades Recreativas</div>
+                        <div>🍼 Nutrición Infantil</div>
+                        <div>😴 Manejo del Sueño</div>
+                        <div>📚 Apoyo Educativo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NannyJoy</h3>
+                    <p>Tu tranquilidad es nuestra prioridad. Cuidado profesional y confiable para tus hijos las 24 horas del día. Más de 500 familias confían en nosotros.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Servicios</h3>
+                    <p>• Cuidado infantil 24/7<br>
+                    • Niñeras certificadas<br>
+                    • Monitoreo en tiempo real<br>
+                    • Capacitación continua<br>
+                    • Apoyo educativo<br>
+                    • Cuidado especializado</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Ubicación</h3>
+                    <p>Centro de Capacitación:<br>
+                    Urdesa, Guayaquil<br>
+                    Ecuador<br><br>
+                    Horarios de atención:<br>
+                    Lunes a Domingo 24/7</p>
+                </div>
+            </div>
+            <div class="contact-info">
+                <h3>¡Contáctanos!</h3>
+                <p>📞 Teléfono: +593 99 XXX XXXX<br>
+                📧 Email: info@nannyjoy.com<br>
+                💬 WhatsApp disponible 24/7<br>
+                🌐 www.nannyjoy.com</p>
+            </div>
+            <p style="margin-top: 3rem; opacity: 0.8; border-top: 1px solid rgba(167, 152, 214, 0.3); padding-top: 2rem;">&copy; 2025 NannyJoy. Todos los derechos reservados. | Diseñado con ❤️ para el cuidado de tus hijos</p>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="scrollToTop()" title="Volver arriba">
+        ↑
+    </button>
+
+    <script>
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Scroll to contact function
+        function scrollToContact() {
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const mobileToggle = document.getElementById('mobileToggle');
+            
+            navLinks.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            const fab = document.querySelector('.fab');
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+                fab.style.display = 'block';
+            } else {
+                header.classList.remove('scrolled');
+                fab.style.display = 'none';
+            }
+            
+            // Update active nav link
+            updateActiveNavLink();
+        });
+
+        // Update active navigation link
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionHeight = section.offsetHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Close mobile menu if open
+                document.getElementById('navLinks').classList.remove('active');
+                document.getElementById('mobileToggle').classList.remove('active');
+                
+                // Smooth scroll to target
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Loading animation for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('loaded');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all loading elements
+        document.querySelectorAll('.loading').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide FAB initially
+            document.querySelector('.fab').style.display = 'none';
+            
+            // Add stagger effect to feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+            });
+            
+            // Add stagger effect to review cards
+            const reviewCards = document.querySelectorAll('.review-card');
+            reviewCards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const rate = scrolled * -0.5;
+            
+            if (hero) {
+                hero.style.transform = `translateY(${rate}px)`;
+            }
+        });
+
+        // Add hover effect to brand container
+        document.querySelector('.brand-container').addEventListener('mouseenter', function() {
+            this.querySelector('.logonuevo').style.transform = 'scale(1.1) rotate(360deg)';
+        });
+
+        document.querySelector('.brand-container').addEventListener('mouseleave', function() {
+            this.querySelector('.logonuevo').style.transform = 'scale(1) rotate(0deg)';
+        });
+    </script>
+</body>
+</html>
